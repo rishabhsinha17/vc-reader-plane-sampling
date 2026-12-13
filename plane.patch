@@ -1,0 +1,64 @@
+--- a/vc_reader/src/cpp/sample_point.hpp
++++ b/vc_reader/src/cpp/sample_point.hpp
+@@ -65,15 +65,20 @@
+     const auto fill = [&](std::size_t) { return L.fill; };
+     // Every neighbour inside the volume and in the near corner's block: read that block.
+     bool whole = cell.lo[0] >= 0 && cell.lo[1] >= 0 && cell.lo[2] >= 0;
+-    for (std::size_t i = 0; i < cell.k; ++i) {
+-        const std::size_t a = cell.axes[i];
++    const auto fits = [&](std::size_t a) {
+         // lo % block without the 64-bit division when the block edge is a power of two
+         // (the stored chunk sizes are). A negative lo already made `whole` false above,
+         // so the two forms only need to agree for lo >= 0, where they are equal.
+         const std::int64_t b = L.block[a];
+         const std::int64_t within = (b & (b - 1)) == 0 ? (cell.lo[a] & (b - 1)) : cell.lo[a] % b;
+-        whole &= cell.lo[a] + 1 < L.shape[a] && within + 1 < b;
+-    }
++        return cell.lo[a] + 1 < L.shape[a] && within + 1 < b;
++    };
++    // A full trilinear cell always spans axes 0, 1, 2, in that order.
++    if (cell.k == 3)
++        whole = whole && fits(0) && fits(1) && fits(2);
++    else
++        for (std::size_t i = 0; i < cell.k; ++i)
++            whole &= fits(cell.axes[i]);
+     if (whole) {
+         bool available = true;
+         const unsigned char* at = L.voxel(cell.lo, available);
+@@ -88,13 +93,29 @@
+             value = trilinear(cell.frac, at, L.stride, load);
+             return true;
+         }
+-        value = interpolate(cell, [&](std::size_t corner) {
+-            std::int64_t offset = 0;
+-            for (std::size_t i = 0; i < cell.k; ++i)
+-                if (corner >> i & 1)
+-                    offset += L.stride[cell.axes[i]];
+-            return L.load(at + offset);
+-        });
++        // A slice at integer depth needs at most four corners. Keep
++        // interpolate's weights and corner order without rebuilding offsets.
++        float v = 0;
++        if (cell.k == 0) {
++            v += load(at);
++        } else {
++            const auto a = cell.axes[0];
++            const auto sa = L.stride[a];
++            const float fa = cell.frac[a], ga = 1.0f - fa;
++            if (cell.k == 1) {
++                v += ga * load(at);
++                v += fa * load(at + sa);
++            } else {
++                const auto b = cell.axes[1];
++                const auto sb = L.stride[b];
++                const float fb = cell.frac[b], gb = 1.0f - fb;
++                v += ga * gb * load(at);
++                v += fa * gb * load(at + sa);
++                v += ga * fb * load(at + sb);
++                v += fa * fb * load(at + sa + sb);
++            }
++        }
++        value = v;
+         return true;
+     }
+     bool available = true;

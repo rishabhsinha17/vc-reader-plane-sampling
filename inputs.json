@@ -1,0 +1,122 @@
+{
+  "commit": "f182f60bde294c50583515b7a1e97e44386af848",
+  "source": {
+    "LICENSE": {
+      "bytes": 1075,
+      "sha256": "87070eec603117b5365e2172999e81b08890aef91c1673383cf9779ee9c89976"
+    },
+    "vc_reader/pyproject.toml": {
+      "bytes": 1528,
+      "sha256": "aef56c5414d6aa553e01fef4f121e14616c4999c111470e801d47981ef4ed950"
+    },
+    "vc_reader/include/vc_reader/grid.hpp": {
+      "bytes": 16310,
+      "sha256": "d42e854743f98a510eea035559e9e46d10c599b8fef4674c11b9a01c143720f6"
+    },
+    "vc_reader/include/vc_reader/composite.hpp": {
+      "bytes": 1553,
+      "sha256": "62b560a180d9ae280ebcfe765e3c71701b521cc15e95acdaf4d7ba2aec204ca7"
+    },
+    "vc_reader/include/vc_reader/display.hpp": {
+      "bytes": 2824,
+      "sha256": "e4a39c2f99123e183a5ed71394017a9a0dae33b597b5f3f7d858d6f36a88df99"
+    },
+    "vc_reader/include/vc_reader/exception_type.hpp": {
+      "bytes": 898,
+      "sha256": "13dc12b59a6a536f4097abec42483cba09ae99498dea72771d030c4731bd0a72"
+    },
+    "vc_reader/src/cpp/available_memory.hpp": {
+      "bytes": 5635,
+      "sha256": "a8b5ffa88598b9d2f53f8230b27ef4a4e8cae61fa67592b437cf6925058d6b90"
+    },
+    "vc_reader/src/cpp/chunk_buffer.hpp": {
+      "bytes": 3020,
+      "sha256": "bb4f52777e4f90bae7f9620e6d584590f90321ea8f4a701c7b672d0862a95ada"
+    },
+    "vc_reader/src/cpp/composite/reduce.cpp": {
+      "bytes": 737,
+      "sha256": "11aec596f029e60f9786823263772513f0568572f4366b9af12935b4b464db40"
+    },
+    "vc_reader/src/cpp/composite/reducer.hpp": {
+      "bytes": 3304,
+      "sha256": "229ebb4df3e4f58fbc4533efbd44bc4e30e7bcc04e7a0771340c371c2c9ce7d8"
+    },
+    "vc_reader/src/cpp/display/display.cpp": {
+      "bytes": 4438,
+      "sha256": "1a5d8b7bae3b8ef20a6da7bea359ec0841ddd4cf22d5925581146ccc497549b3"
+    },
+    "vc_reader/src/cpp/display/pixels.hpp": {
+      "bytes": 2746,
+      "sha256": "9dfe9f1a56456350fcfb4d34a31b6da3edb02e6df2b87b29089299b8fd68dfd7"
+    },
+    "vc_reader/src/cpp/element_type.hpp": {
+      "bytes": 5414,
+      "sha256": "5c301ab5bd1d390d0971b6fcb786f3ff08af67ad488886e2c9928af98493ac0c"
+    },
+    "vc_reader/src/cpp/geometry/math.hpp": {
+      "bytes": 1438,
+      "sha256": "bb34f012c1c021ab89e3e7d0736a1155aa50ce744a917a883de1511ff56de480"
+    },
+    "vc_reader/src/cpp/grid/derivatives.hpp": {
+      "bytes": 2850,
+      "sha256": "107b773334f3ca3c1ec975867b75a5688143510b32a5133dd92f5c0aa8516d98"
+    },
+    "vc_reader/src/cpp/grid/grid.cpp": {
+      "bytes": 58685,
+      "sha256": "2e450ec4d0647dad0532021dd9b082982192366508cba370a9581daf891106e3"
+    },
+    "vc_reader/src/cpp/grid/level_map.hpp": {
+      "bytes": 2617,
+      "sha256": "14cf56f8adc5227b06c75fe1155ec630d9e2f780744a70c5501f5c233ee1e3b9"
+    },
+    "vc_reader/src/cpp/grid/points.hpp": {
+      "bytes": 9273,
+      "sha256": "9e5afe675d391ff8a896d03911df3e1c72ded755b44e84c0d9738531dfa99a0c"
+    },
+    "vc_reader/src/cpp/grid/view.cpp": {
+      "bytes": 9514,
+      "sha256": "3c3f2ad9ec04ead5ec367288e7724a323c68a28ebcae89a2b741f2484771ba9c"
+    },
+    "vc_reader/src/cpp/lru.hpp": {
+      "bytes": 4103,
+      "sha256": "2035bedf3e390f368bccd598de7b21708d574a36fed457451671c49ed1fd8ebc"
+    },
+    "vc_reader/src/cpp/memory_cache.hpp": {
+      "bytes": 31139,
+      "sha256": "47a1c5aa1a4f9a529c34de15d3346981dfdf95b0f2f9bd9994c5bed0623859ac"
+    },
+    "vc_reader/src/cpp/reader_types.hpp": {
+      "bytes": 4195,
+      "sha256": "17d7174f4b57d9d6e86e3fc98eedfde631b3d322384ff52939a6cb2a52de69d4"
+    },
+    "vc_reader/src/cpp/rounding.hpp": {
+      "bytes": 2260,
+      "sha256": "93aa0540b758aff275f9493c7c581e0be8cc5efe0524c20c782966268f5564ba"
+    },
+    "vc_reader/src/cpp/sample_point.hpp": {
+      "bytes": 5777,
+      "sha256": "e74343f2134777d3dec179792774f29547257db8f20eaab16517830ab8d590e6"
+    },
+    "vc_reader/src/cpp/sampling_math.hpp": {
+      "bytes": 9689,
+      "sha256": "ceb6ba8ad603f81db570544bd81a612160b3e0af546339845e8b0e75fce6d558"
+    }
+  },
+  "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHercParis4/volumes/20260310173927-45.532um-11.0m-110keV-masked.zarr/",
+  "crop": {
+    "0/.zarray": {
+      "bytes": 238,
+      "sha256": "b3ec628915599e8c6d41ad7182b10d6806c6f66d8ffbfba18ac93640989563bc"
+    },
+    "0/8/11/10": {
+      "bytes": 2097152,
+      "sha256": "2e9c07e3b68c72d7da4929e9b4833cf0b5477bda59eb16ad4861aebb1423bbd5"
+    },
+    "0/8/11/11": {
+      "bytes": 2097152,
+      "sha256": "6f5ff46bf719798fb603c7d4c84b024538a8e5d295bc39a4c700884f68234ecb"
+    }
+  },
+  "patch": "0a687ec0c41c07d6a562cc9bda0c528acc4e5e1e3da00baa9f23e1474c3da44a",
+  "patched_header": "8651dbcb060b316516e61ceefff60c607c13504367a65665518dc368133773c6"
+}
